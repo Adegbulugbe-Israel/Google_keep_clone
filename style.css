@@ -1,0 +1,305 @@
+/* --- VARIABLES --- */
+:root {
+    --bg-color: #ffffff;
+    --header-border: #dadce0;
+    --text-primary: #202124;
+    --text-secondary: #5f6368;
+    --hover-bg: #f1f3f4;
+    --sidebar-active-bg: #feefc3;
+    --sidebar-width: 280px;
+    --header-height: 64px;
+    --note-border: #e0e0e0;
+    --note-hover-shadow: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+    
+    /* Note Colors (Classes provided below) */
+    --color-red-bg: #f28b82;
+    --color-yellow-bg: #fff475;
+    --color-green-bg: #ccff90;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- ICONS --- */
+.material-icons-outlined {
+    font-size: 24px;
+    color: var(--text-secondary);
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.icon-btn:hover { background-color: rgba(60,64,67,0.08); }
+
+/* --- HEADER --- */
+.keep-header {
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+    border-bottom: 1px solid var(--header-border);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: white;
+    z-index: 1000;
+}
+
+.header-left { display: flex; align-items: center; gap: 8px; }
+.logo-img { height: 40px; margin-right: 5px; }
+.logo-text { font-size: 22px; color: var(--text-secondary); }
+
+.header-search {
+    flex: 1;
+    max-width: 700px;
+    background: #f1f3f4;
+    height: 48px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    margin: 0 20px;
+}
+.header-search:focus-within {
+    background: white;
+    box-shadow: 0 1px 1px 0 rgba(65,69,73,0.3), 0 1px 3px 1px rgba(65,69,73,0.15);
+}
+.header-search input {
+    border: none;
+    background: transparent;
+    flex: 1;
+    height: 100%;
+    font-size: 16px;
+    outline: none;
+    padding: 0 10px;
+}
+
+.header-right { display: flex; align-items: center; gap: 5px; }
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: purple;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+/* --- MAIN CONTAINER --- */
+.main-container {
+    display: flex;
+    margin-top: var(--header-height);
+    height: calc(100vh - var(--header-height));
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+    width: var(--sidebar-width);
+    padding-top: 10px;
+    flex-shrink: 0;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 24px;
+    cursor: pointer;
+    border-radius: 0 25px 25px 0; /* The Keep sidebar shape */
+    margin-bottom: 2px;
+}
+
+.sidebar-item:hover { background-color: var(--hover-bg); }
+.sidebar-item.active { background-color: var(--sidebar-active-bg); }
+.sidebar-item.active .sidebar-text { font-weight: 500; }
+.sidebar-text { margin-left: 20px; font-size: 15px; color: #202124; }
+
+/* --- CONTENT AREA --- */
+.content {
+    flex: 1;
+    padding: 30px 50px;
+    overflow-y: auto;
+}
+
+/* --- CREATE NOTE INPUT --- */
+.create-note-container {
+    max-width: 600px;
+    margin: 0 auto 50px auto;
+}
+
+.note-input-wrapper {
+    background: white;
+    box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3), 0 2px 6px 2px rgba(60,64,67,0.15);
+    border-radius: 8px;
+    padding: 12px 16px;
+}
+
+.note-title-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.note-body-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    resize: none; /* Auto-resize typically handled by JS */
+    height: 40px; /* Default height */
+    font-family: 'Roboto', sans-serif;
+}
+
+.note-form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.hidden { 
+    display: none; 
+}   
+
+.form-icons { display: flex; gap: 5px; }
+
+.icon-btn-small {
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+}
+.icon-btn-small:hover { background-color: rgba(60,64,67,0.08); }
+.icon-btn-small .material-icons-outlined { font-size: 18px; }
+
+.close-btn {
+    background: none;
+    border: none;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 8px 24px;
+    border-radius: 4px;
+}
+.close-btn:hover { background-color: rgba(60,64,67,0.08); }
+
+/* --- NOTES GRID (Masonry style using Grid) --- */
+.notes-grid {
+    columns: 4 240px; 
+    column-gap: 16px; /* Horizontal gap */
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+
+}
+
+/* --- NOTE CARD --- */
+.note-card {
+    /* CRITICAL: Prevents a card from splitting between two columns */
+    break-inside: avoid; 
+    display: inline-block; 
+    width: 100%;
+    margin-bottom: 16px; /* Vertical gap */
+    
+    /* Set your max-height here for that uniform but flexible look */
+    max-height: 400px; 
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--note-border);
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.note-card:hover {
+    box-shadow: var(--note-hover-shadow);
+}
+/* Note Footer Visibility Logic */
+.note-card .note-footer { opacity: 0; transition: opacity 0.2s; }
+.note-card:hover .note-footer { opacity: 1; }
+
+.note-content {
+    flex: 1;
+    overflow-y: auto; /* Adds a scrollbar ONLY inside the card for long notes */
+}
+
+/* Hide scrollbar for a cleaner look while keeping functionality */
+.note-content::-webkit-scrollbar {
+    width: 4px;
+}
+.note-content::-webkit-scrollbar-thumb {
+    background: #dadce0;
+    border-radius: 10px;
+}
+
+.note-content h3 {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+.note-content p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+}
+
+.note-image img {
+    width: calc(100% + 24px); /* Stretch to edges */
+    margin: -12px -12px 10px -12px;
+    border-radius: 8px 8px 0 0;
+    display: block;
+}
+
+.note-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+}
+
+/* Selected Checkmark (Simulated) */
+.check-mark {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    background: white;
+    border-radius: 50%;
+    display: none;
+}
+.note-card.selected .check-mark { display: block; }
+
+/* --- COLOR MODIFIERS --- */
+.color-red { background-color: var(--color-red-bg); border-color: transparent; }
+.color-yellow { background-color: var(--color-yellow-bg); border-color: transparent; }

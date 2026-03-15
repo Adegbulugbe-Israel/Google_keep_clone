@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Keep Clone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="keep-header">
+        <div class="header-left">
+            <button class="icon-btn"><span class="material-icons-outlined">menu</span></button>
+            <img src="https://www.gstatic.com/images/branding/product/1x/keep_2020q4_48dp.png" alt="Logo" class="logo-img">
+            <span class="logo-text">Keep</span>
+        </div>
+
+        <div class="header-search">
+            <button class="icon-btn"><span class="material-icons-outlined">search</span></button>
+            <input type="text" placeholder="Search">
+            <button class="icon-btn"><span class="material-icons-outlined">close</span></button>
+        </div>
+
+        <div class="header-right">
+            <button class="icon-btn"><span class="material-icons-outlined">refresh</span></button>
+            <button class="icon-btn"><span class="material-icons-outlined">view_agenda</span></button>
+            <button class="icon-btn"><span class="material-icons-outlined">settings</span></button>
+            <div class="user-avatar">U</div> </div>
+    </header>
+
+    <div class="main-container">
+
+        <aside class="sidebar">
+            <ul>
+                <li class="sidebar-item active">
+                    <span class="material-icons-outlined">lightbulb</span>
+                    <span class="sidebar-text">Notes</span>
+                </li>
+                <li class="sidebar-item">
+                    <span class="material-icons-outlined">notifications</span>
+                    <span class="sidebar-text">Reminders</span>
+                </li>
+                <li class="sidebar-item">
+                    <span class="material-icons-outlined">edit</span>
+                    <span class="sidebar-text">Edit labels</span>
+                </li>
+                <li class="sidebar-item">
+                    <span class="material-icons-outlined">archive</span>
+                    <span class="sidebar-text">Archive</span>
+                </li>
+                <li class="sidebar-item">
+                    <span class="material-icons-outlined">delete</span>
+                    <span class="sidebar-text">Trash</span>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            
+            <div class="create-note-container">
+                <div class="note-input-wrapper">
+                    <input type="text" class="note-title-input hidden" placeholder="Title">
+                    <textarea class="note-body-input" placeholder="Take a note..."></textarea>
+                    
+                    <div class="note-form-footer hidden">
+                        <div class="form-icons">
+                            <button class="icon-btn-small" title="Remind me"><span class="material-icons-outlined">add_alert</span></button>
+                            <button class="icon-btn-small" title="Collaborator"><span class="material-icons-outlined">person_add</span></button>
+                            <button class="icon-btn-small" title="Background options"><span class="material-icons-outlined">palette</span></button>
+                            <button class="icon-btn-small" title="Add image"><span class="material-icons-outlined">image</span></button>
+                            <button class="icon-btn-small" title="Archive"><span class="material-icons-outlined">archive</span></button>
+                            <button class="icon-btn-small" title="More"><span class="material-icons-outlined">more_vert</span></button>
+                            <button class="icon-btn-small" title="Undo"><span class="material-icons-outlined">undo</span></button>
+                            <button class="icon-btn-small" title="Redo"><span class="material-icons-outlined">redo</span></button>
+                        </div>
+                        <button class="close-btn">Close</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="notes-grid">
+                
+                <div class="note-card">
+                    <div class="note-content">
+                        <h3>Project Ideas</h3>
+                        <p>1. AI Marketing Tool<br>2. Personal CRM<br>3. React Native App</p>
+                    </div>
+                    <div class="note-footer">
+                        <button class="icon-btn-small"><span class="material-icons-outlined">add_alert</span></button>
+                        <button class="icon-btn-small"><span class="material-icons-outlined">person_add</span></button>
+                        <button class="icon-btn-small"><span class="material-icons-outlined">palette</span></button>
+                        <button class="icon-btn-small"><span class="material-icons-outlined">image</span></button>
+                        <button class="icon-btn-small"><span class="material-icons-outlined">archive</span></button>
+                        <button class="icon-btn-small"><span class="material-icons-outlined">more_vert</span></button>
+                    </div>
+                    <div class="check-mark"><span class="material-icons-outlined">check_circle</span></div>
+                </div>
+
+                <div class="note-card color-red">
+                    <div class="note-content">
+                        <h3>Urgent Tasks</h3>
+                        <p>Buy milk<br>Call the bank<br>Email Client</p>
+                    </div>
+                    <div class="note-footer">
+                        <button class="icon-btn-small"><span class="material-icons-outlined">add_alert</span></button>
+                        <button class="icon-btn-small"><span class="material-icons-outlined">person_add</span></button>
+                        <button class="icon-btn-small"><span class="material-icons-outlined">palette</span></button>
+                        <button class="icon-btn-small"><span class="material-icons-outlined">image</span></button>
+                        <button class="icon-btn-small"><span class="material-icons-outlined">archive</span></button>
+                        <button class="icon-btn-small"><span class="material-icons-outlined">more_vert</span></button>
+                    </div>
+                </div>
+
+                <div class="note-card">
+                    <div class="note-image">
+                        <img src="https://via.placeholder.com/300x150" alt="Note Attachment">
+                    </div>
+                    <div class="note-content">
+                        <h3>Design Inspiration</h3>
+                        <p>Check out this color palette for the new website.</p>
+                    </div>
+                    <div class="note-footer">
+                        <button class="icon-btn-small"><span class="material-icons-outlined">add_alert</span></button>
+                        <button class="icon-btn-small"><span class="material-icons-outlined">person_add</span></button>
+                        <button class="icon-btn-small"><span class="material-icons-outlined">palette</span></button>
+                        <button class="icon-btn-small"><span class="material-icons-outlined">image</span></button>
+                        <button class="icon-btn-small"><span class="material-icons-outlined">archive</span></button>
+                        <button class="icon-btn-small"><span class="material-icons-outlined">more_vert</span></button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+<script src="keep.js"></script>
+
+</body>
+</html>
